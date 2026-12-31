@@ -4,9 +4,9 @@ A component library, style guide and browser preview for [Herdr](https://github.
 
 The kit's components are ordinary mod code. The preview implements the parts of `gpui-kit`, `gpui-base` and `herdr` that Herdr's panels use, drawn as HTML, so **the file you prototype in the browser is the file you put in Herdr**. Nothing gets translated.
 
-**[See it live](https://sibhod.github.io/herdr-ui-design-skill/)**
+**[See it live](https://sibhod.com/herdr-ui-design-skill/)**
 
-[![Three Herdr panels in the design kit](site/preview.png)](https://sibhod.github.io/herdr-ui-design-skill/)
+[![Three Herdr panels in the design kit](site/preview.png)](https://sibhod.com/herdr-ui-design-skill/)
 
 ## Add it to Claude
 
