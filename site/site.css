@@ -6,7 +6,7 @@
 @media (prefers-color-scheme: dark) { :root { --chrome: #101114; --ground: #17191d; --ink: #eeeeef; --muted: #98999b; --line: #ffffff18; --edge: #ffffff24; --hover: #ffffff0e; --selected: #ffffff17; --accent: #96b2d7; --solid: #eeeeef; --on-solid: #121215; --popover: #25272b; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--chrome); color: var(--ink); font: 16px/1.55 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-synthesis: none; background: var(--chrome); color: var(--ink); font: 16px/1.55 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1288px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 a { color: inherit; text-decoration-color: var(--edge); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }

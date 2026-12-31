@@ -4,7 +4,11 @@ import { PRESETS, resolve, isLight } from "../runtime/theme.js";
 import { preview } from "../runtime/herdr.js";
 import fixtures from "../preview/fixtures.js";
 import { roles, contrast, space, radius, type, height, tierOf } from "../kit/kit.js";
-import { THEMES, ASSETS, MODS, LIST, PREVIEWS } from "virtual:data";
+import { GEIST, THEMES, ASSETS, MODS, LIST, PREVIEWS } from "virtual:data";
+
+// Herdr's own Geist file, under a name no font host can answer for: one weight, used for every weight.
+const face = new FontFace("Herdr Geist", Uint8Array.from(atob(GEIST), c => c.charCodeAt(0)), { weight: "100 900" });
+document.fonts.add(face); face.load().catch(() => {});
 
 const themes = Object.fromEntries(Object.entries({ ...PRESETS, ...THEMES }).map(([n, p]) => [n, resolve(p)]));
 preview.themes = themes; preview.setFixtures(fixtures);

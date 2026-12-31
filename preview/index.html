@@ -6,9 +6,11 @@
 <title>Herdr mod preview</title>
 <script type="importmap">{ "imports": { "gpui-kit": "/runtime/gpui.js", "gpui-base": "/runtime/gpui.js", "gpui": "/runtime/gpui.js", "herdr": "/runtime/herdr.js" } }</script>
 <style>
+/* Herdr's own file: one weight, used for every weight, as in the app. */
 @font-face { font-family: "Geist"; src: url(/asset/fonts/Geist.ttf); font-weight: 100 900; }
 @font-face { font-family: "JetBrains Mono"; src: url(/asset/fonts/JetBrainsMono-Variable.ttf); font-weight: 100 800; }
 * { box-sizing: border-box; }
+body { font-synthesis: none; }
 body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr auto / 208px 1fr; font: 13px/1.5 Geist, system-ui, sans-serif; background: var(--chrome); color: var(--foreground); }
 button, select { font: inherit; color: inherit; }
 button { background: none; border: 0; border-radius: 7px; cursor: pointer; }
