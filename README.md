@@ -71,7 +71,9 @@ After a Herdr update, refresh the list of known API names with `node tools/api-n
 
 ## Contributing
 
-Open pull requests against `development`, not `master`. They're squashed when merged and need an owner's approval. `master` is what people install: it only changes by merging `development`, and releases are tagged there (`v1.0.0`).
+Open pull requests against `development`, not `master`. They're squashed when merged and need an owner's approval. `master` is what people install: it only changes by merging `development`, and releases are tagged there (`v0.1.0`).
+
+To release, set the new `version` in `.claude-plugin/plugin.json`, merge `development` into `master`, and tag `master` with the same number. People who installed the plugin only get an update when that version changes.
 
 The branch and tag rules are the files in `.github/rulesets`. To change one, edit its file in a pull request, and once that's merged an admin runs `node .github/rulesets/sync.mjs --apply`. A weekly check fails if GitHub and the files disagree.
 
