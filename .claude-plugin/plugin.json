@@ -6,8 +6,5 @@
     "name": "Eric Krueger"
   },
   "repository": "https://github.com/sibhod/herdr-ui-design-skill",
-  "license": "Apache-2.0",
-  "experimental": {
-    "themes": []
-  }
+  "license": "Apache-2.0"
 }

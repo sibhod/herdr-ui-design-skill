@@ -13,7 +13,7 @@ const samples = ["agent-deck", "repo-pulse"].map(n => join(root, "mods", n)); //
 const all = [...new Set([...folders, ...samples])];
 
 const files = (dir, ext) => Object.fromEntries(readdirSync(dir).filter(f => f.endsWith(ext)).map(f => [f, readFileSync(join(dir, f), "utf8")]));
-const THEMES = Object.fromEntries(Object.entries(files(join(root, "themes"), ".json")).map(([f, s]) => [f.slice(0, -5), JSON.parse(s)]));
+const THEMES = Object.fromEntries(Object.entries(files(join(root, "herdr-themes"), ".json")).map(([f, s]) => [f.slice(0, -5), JSON.parse(s)]));
 const ASSETS = Object.fromEntries(["mods/workspace-chrome", "icons"].flatMap(d => Object.entries(files(join(root, "assets", d), ".svg")).map(([f, s]) => [`${d}/${f}`, s])));
 for (const f of all) for (const n of readdirSync(f, { recursive: true }).map(n => String(n).replaceAll("\\", "/"))) {
   const type = { svg: "", png: "image/png", jpg: "image/jpeg", webp: "image/webp" }[n.split(".").pop()];
