@@ -1,0 +1,19 @@
+# Fails when the repo's live rulesets stop matching .github/rulesets. It only reads, so it needs no admin token.
+name: Rulesets match
+on:
+  push:
+    branches: [master]
+    paths: [".github/rulesets/**", ".github/workflows/rulesets.yml"]
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/rulesets/sync.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
