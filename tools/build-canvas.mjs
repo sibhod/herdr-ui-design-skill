@@ -28,7 +28,7 @@ const LIST = folders.map(f => {
 const j = JSON.stringify, previews = all.filter(f => existsSync(join(f, "preview.js")));
 const data = `${all.map((f, i) => `import M${i} from ${j(join(f, "main.js"))};`).join("\n")}
 ${previews.map((f, i) => `import P${i} from ${j(join(f, "preview.js"))};`).join("\n")}
-export const MODS = { ${all.map((f, i) => `${j(basename(f))}: M${i}`).join(", ")} }, PREVIEWS = [${previews.map((_, i) => `P${i}`).join(", ")}], LIST = ${j(LIST)}, THEMES = ${j(THEMES)}, ASSETS = ${j(ASSETS)};`;
+export const MODS = { ${all.map((f, i) => `${j(basename(f))}: M${i}`).join(", ")} }, PREVIEWS = [${previews.map((_, i) => `P${i}`).join(", ")}], LIST = ${j(LIST)}, GEIST = "${readFileSync(join(root, "assets/fonts/Geist.ttf")).toString("base64")}", THEMES = ${j(THEMES)}, ASSETS = ${j(ASSETS)};`;
 
 const alias = { "gpui-kit": "runtime/gpui.js", "gpui-base": "runtime/gpui.js", gpui: "runtime/gpui.js", herdr: "runtime/herdr.js" };
 const built = await Bun.build({ entrypoints: [join(root, "tools/canvas-entry.js")], format: "iife", minify: true, target: "browser",
