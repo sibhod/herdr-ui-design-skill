@@ -69,6 +69,14 @@ After a Herdr update, refresh the list of known API names with `node tools/api-n
 
 `bun tools/build-canvas.mjs <folder>/project mods/my-panel` builds a canvas with your own panels in the Playground. With no mod named, it holds the samples. Claude sends the result to a canvas for you.
 
+## Contributing
+
+Open pull requests against `development`, not `master`. They're squashed when merged and need an owner's approval. `master` is what people install: it only changes by merging `development`, and releases are tagged there (`v1.0.0`).
+
 ## Credits
 
 The theme colors and derivation are ported from herdr-app (Apache-2.0), as are the icons it ships (Lucide, ISC; agent icons, see `assets/icons`). Geist and JetBrains Mono are under the OFL. The Tokyo Night, Catppuccin and Gruvbox files use those projects' published terminal palettes.
+
+## License
+
+[Apache 2.0](LICENSE). Bundled fonts and icons keep their own licenses, listed under Credits.
