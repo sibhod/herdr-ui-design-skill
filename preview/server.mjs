@@ -13,7 +13,7 @@ const args = process.argv.slice(2), opt = name => args.flatMap((a, i) => a === n
 const appHome = process.env.HERDR_APP_HOME ?? join(homedir(), ".config/herdr-app");
 const port = Number(opt("--port")[0] ?? 4400);
 const folders = [join(root, "mods"), ...(opt("--mods").length ? opt("--mods") : [join(appHome, "mods")])].filter(existsSync);
-const themeDirs = [join(root, "themes"), join(appHome, "themes")].filter(existsSync);
+const themeDirs = [join(root, "herdr-themes"), join(appHome, "themes")].filter(existsSync);
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf", ".otf": "font/otf", ".css": "text/css" };
 const mods = () => folders.flatMap((dir, i) => readdirSync(dir, { withFileTypes: true })
