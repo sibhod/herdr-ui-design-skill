@@ -37,12 +37,12 @@ Tones: `neutral`, `accent`, `blocked`, `working`, `done`, `good` (ansi2), `bad` 
 | Style | Size | For |
 |---|---|---|
 | figure | 22 mono, medium | One or two headline numbers |
-| title | 13 semibold | The panel's name |
+| title | 13 (asks for semibold) | The panel's name |
 | body | 13 | Rows, sentences |
 | label | 11.5 | Headings, details, legends |
-| micro | 10.5 medium | Badges, keys |
+| micro | 10.5 (asks for medium) | Badges, keys |
 
-Herdr ships Geist in regular only, so medium and semibold may show as regular in the app. Never let weight alone carry meaning: use size, color or position too.
+**Don't rely on weight.** Herdr ships Geist in regular only and never fakes a bold, so `font_medium()` and `font_semibold()` look regular in Geist. On macOS that's true even if the full Geist family is installed, because Herdr picks its own copy first. Show importance with size, color and position. The kit still asks for the heavier weights, so they appear if someone adds static `Geist-Medium.ttf` and `Geist-SemiBold.ttf` files to `~/.config/herdr-app/fonts`. Don't ship them in a mod's `fonts/` folder: they'd change every panel in the window.
 
 Geist for words. JetBrains Mono only for things people compare or copy: counts, ages, branches, paths, keys.
 

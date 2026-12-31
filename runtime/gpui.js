@@ -332,8 +332,9 @@ export function mount(root, ViewClass, host, props) {
     const tree = guard(() => view.render(cx));
     if (!tree) return;
     const t = host.theme;
+    // GPUI uses the nearest weight a font really has and never fakes a bold, so the browser mustn't either.
     root.style.setProperty("--gk-thumb", t.input);
-    Object.assign(root.style, { color: t.foreground, fontFamily: '"Geist", ui-sans-serif, system-ui, sans-serif', fontSize: "13px", lineHeight: "1.618", scrollbarColor: `${t.input} transparent`, display: "flex", flexDirection: "column", overflow: "hidden", fontVariantNumeric: "normal", WebkitFontSmoothing: "antialiased", userSelect: "none", textAlign: "left" });
+    Object.assign(root.style, { color: t.foreground, fontFamily: '"Geist", ui-sans-serif, system-ui, sans-serif', fontSize: "13px", lineHeight: "1.618", scrollbarColor: `${t.input} transparent`, display: "flex", flexDirection: "column", overflow: "hidden", fontVariantNumeric: "normal", WebkitFontSmoothing: "antialiased", fontSynthesis: "none", userSelect: "none", textAlign: "left" });
     guard(() => patch(root, [tree]));
   }
   guard(() => { view = new ViewClass(props, cx); view.init?.(props, cx); });
