@@ -4,6 +4,18 @@ A component library, style guide and browser preview for [Herdr](https://github.
 
 The kit's components are ordinary mod code. The preview implements the parts of `gpui-kit`, `gpui-base` and `herdr` that Herdr's panels use, drawn as HTML, so **the file you prototype in the browser is the file you put in Herdr**. Nothing gets translated.
 
+## Add it to Claude
+
+In Claude Code:
+
+```
+/plugin install herdr-ui --marketplace sibhod/herdr-ui-design-skill
+```
+
+In Claude on the web or desktop: open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add → Add marketplace → Add from a repository**, enter `sibhod/herdr-ui-design-skill`, and turn on `herdr-ui`.
+
+Then ask for something like "use herdr-ui to restyle this Herdr panel".
+
 ## Try it
 
 Needs Node 20 or newer. No install step.

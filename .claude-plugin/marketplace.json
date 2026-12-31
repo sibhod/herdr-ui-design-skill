@@ -1,0 +1,12 @@
+{
+  "name": "herdr-ui-design",
+  "description": "The Herdr design kit for Claude.",
+  "owner": { "name": "Eric Krueger" },
+  "plugins": [
+    {
+      "name": "herdr-ui",
+      "source": "./",
+      "description": "Design, build and restyle Herdr mods with a component library, style guide and browser preview."
+    }
+  ]
+}

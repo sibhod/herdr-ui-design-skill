@@ -1,0 +1,11 @@
+{
+  "name": "herdr-ui",
+  "description": "Design, build and restyle Herdr mods with a component library, style guide and browser preview.",
+  "author": {
+    "name": "Eric Krueger"
+  },
+  "repository": "https://github.com/sibhod/herdr-ui-design-skill",
+  "experimental": {
+    "themes": []
+  }
+}
