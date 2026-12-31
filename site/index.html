@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herdr design kit</title>
+<meta name="description" content="Components, a style guide and a live browser preview for building Herdr mods, with a Claude skill that knows how to use them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Herdr design kit">
+<meta property="og:description" content="Build Herdr panels in the browser, in any theme, at any width. Then ship the same file.">
+<meta property="og:url" content="https://sibhod.com/herdr-ui-design-skill/">
+<meta property="og:image" content="https://sibhod.com/herdr-ui-design-skill/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2317191d'/%3E%3Crect x='3' y='3' width='3' height='10' rx='1' fill='%23f0705f'/%3E%3Crect x='7' y='3' width='6' height='10' rx='1' fill='%2376a8ff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Geist.ttf" as="font" type="font/ttf" crossorigin>
+<script type="importmap">{ "imports": { "gpui-kit": "./runtime/gpui.js", "gpui-base": "./runtime/gpui.js", "gpui": "./runtime/gpui.js", "herdr": "./runtime/herdr.js" } }</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top wrap">
+  <strong>Herdr design kit</strong>
+  <nav aria-label="Project">
+    <a href="#components">Components</a>
+    <a href="#use">Use it</a>
+    <a href="https://github.com/sibhod/herdr-ui-design-skill">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1>Build Herdr panels in the browser. Ship the same file.</h1>
+    <p>Components and a live preview for <a href="https://github.com/herdrdev/herdr-app">Herdr</a> mods, plus a skill that teaches Claude to design with them. The panels below are real mods. Drag the dividers and change the theme.</p>
+  </section>
+
+  <section class="wrap" aria-label="Live demo">
+    <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Panel"></div>
+    <div class="window">
+      <div class="panes" id="panes"></div>
+      <div class="status" id="log" role="status">Sample data. Click anything to see the Herdr command it runs.</div>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <div class="prose">
+      <h2>No mockup to translate</h2>
+      <p>Herdr draws its panels from JavaScript, not HTML. The kit runs that same JavaScript in a browser, so what you see here is the mod itself. Edit the code and the panel follows.</p>
+      <p>Colors come from whichever theme is on, and text is adjusted until it's readable against it.</p>
+    </div>
+    <div class="live">
+      <div class="code">
+        <label for="code">main.js</label>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+      </div>
+      <div class="result"><div class="screen" id="result"></div><p class="error" id="error" role="alert" hidden></p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="components">
+    <h2>Components</h2>
+    <p class="lede">Each one is a function you call in a mod. They cover the parts most panels need, including the empty, loading and failed states.</p>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Four widths, one mod</h2>
+    <p class="lede">A panel reads its own width and changes shape: a rail when folded, single lines in a sidebar, two lines when docked, side by side as a full pane.</p>
+    <div class="widths" id="widths"></div>
+  </section>
+
+  <section class="wrap use" id="use">
+    <h2>Use it</h2>
+    <div class="ways">
+      <div>
+        <h3>With Claude Code</h3>
+        <div class="copy"><code>/plugin install herdr-ui --marketplace sibhod/herdr-ui-design-skill</code><button type="button" data-copy>Copy</button></div>
+        <p>Then ask: “Use herdr-ui to restyle this panel.”</p>
+      </div>
+      <div>
+        <h3>By hand</h3>
+        <div class="copy"><code>git clone https://github.com/sibhod/herdr-ui-design-skill</code><button type="button" data-copy>Copy</button></div>
+        <p>Run <code>node preview/server.mjs</code> to preview the kit and your own mods. It needs Node 20 and nothing else.</p>
+      </div>
+      <div>
+        <h3>In Claude on the web</h3>
+        <p>Open <a href="https://claude.ai/customize/plugins">your plugins</a>, add a marketplace from a repository, and enter <code>sibhod/herdr-ui-design-skill</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Apache 2.0. A community project, not made by the Herdr team. Read the <a href="https://github.com/sibhod/herdr-ui-design-skill/blob/master/STYLE.md">style guide</a>.</p>
+</footer>
+<div id="tip" aria-hidden="true"></div>
+<noscript><p class="wrap">The live panels need JavaScript. The <a href="https://github.com/sibhod/herdr-ui-design-skill">repository</a> has everything else.</p></noscript>
+<script type="module" src="showcase.js"></script>
+</body>
+</html>

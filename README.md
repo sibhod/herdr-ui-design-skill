@@ -4,6 +4,10 @@ A component library, style guide and browser preview for [Herdr](https://github.
 
 The kit's components are ordinary mod code. The preview implements the parts of `gpui-kit`, `gpui-base` and `herdr` that Herdr's panels use, drawn as HTML, so **the file you prototype in the browser is the file you put in Herdr**. Nothing gets translated.
 
+**[See it live](https://sibhod.com/herdr-ui-design-skill/)**
+
+[![Three Herdr panels in the design kit](site/preview.png)](https://sibhod.com/herdr-ui-design-skill/)
+
 ## Add it to Claude
 
 In Claude Code:
@@ -43,6 +47,7 @@ node tools/kit.mjs sync            # after editing kit/kit.js: copies it into th
 | `themes/` | Herdr's two shipped theme files, and four more. Copy any of them to `~/.config/herdr-app/themes`. |
 | `preview/`, `runtime/` | The browser preview. |
 | `SKILL.md` | Teaches Claude this workflow when the folder is added as a skill. |
+| `site/` | The live showcase page. `node tools/build-site.mjs` builds it into `_site`. |
 | `canvas/` | Artboards for the version that runs on a Claude Design canvas. |
 
 ## Sample data

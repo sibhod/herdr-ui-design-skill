@@ -42,6 +42,8 @@ Tones: `neutral`, `accent`, `blocked`, `working`, `done`, `good` (ansi2), `bad` 
 | label | 11.5 | Headings, details, legends |
 | micro | 10.5 medium | Badges, keys |
 
+Herdr ships Geist in regular only, so medium and semibold may show as regular in the app. Never let weight alone carry meaning: use size, color or position too.
+
 Geist for words. JetBrains Mono only for things people compare or copy: counts, ages, branches, paths, keys.
 
 ## Space, corners, heights
