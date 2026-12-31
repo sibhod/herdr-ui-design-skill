@@ -44,7 +44,7 @@ node tools/kit.mjs sync            # after editing kit/kit.js: copies it into th
 | `kit/kit.js` | The components. Each mod carries its own copy, because a mod can only import its own files. |
 | `STYLE.md` | The style guide. Read it before designing. |
 | `mods/` | `agent-deck`, `pull-requests` (needs `gh`), `repo-pulse` (needs `git`), and `kit-gallery` with every component. |
-| `themes/` | Herdr's two shipped theme files, and four more. Copy any of them to `~/.config/herdr-app/themes`. |
+| `herdr-themes/` | Herdr's two shipped theme files, and four more. Copy any of them to `~/.config/herdr-app/themes`. |
 | `preview/`, `runtime/` | The browser preview. |
 | `SKILL.md` | Teaches Claude this workflow when the folder is added as a skill. |
 | `site/` | The live showcase page. `node tools/build-site.mjs` builds it into `_site`. |
