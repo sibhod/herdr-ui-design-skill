@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations</title>
+<script src="./support.js"></script>
+<script src="kit/herdr-kit.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.pick:hover{background:var(--hover) !important}
+.grip span{transition:background .15s}.grip:hover span,.grip:focus-visible span{background:var(--accent) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+</helmet>
+<div style="--chrome: {{v.chrome}}; --ground: {{v.ground}}; --card: {{v.card}}; --popover: {{v.popover}}; --ink: {{v.ink}}; --muted: {{v.muted}}; --faint: {{v.faint}}; --line: {{v.line}}; --edge: {{v.edge}}; --hover: {{v.hover}}; --selected: {{v.selected}}; --accent: {{v.accent}}; background: var(--chrome); color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.5; box-sizing: border-box; padding: 48px; min-height: 100vh; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px; max-width: 560px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">Foundations</h1>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">Every color comes from the theme that is on. The kit adds the few roles Herdr leaves out and checks that text stays readable.</p>
+</div>
+<div style="flex: 1 1 560px; max-width: 620px; display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="10">
+<button type="button" class="pick" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; text-align: left; background: {{t.bg}}">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 2px; width: 28px; height: 16px; border-radius: 5px; border: 1px solid var(--edge); box-sizing: border-box; background: {{t.a}}"><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.b}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.c}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.d}}"></span></span>
+<span>{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Color</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0 0 6px; font-size: 11.5px; font-weight: 500; color: var(--faint)">{{g.title}}</h3>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line)">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--edge); background: {{r.color}}"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">{{r.name}}</span><span style="font-size: 11.5px; line-height: 1.4; color: var(--muted)">{{r.use}}</span></div>
+<div style="flex: none; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted)"><div>{{r.hex}}</div><div style="color: var(--faint)">{{r.ratio}}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Type</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">figure</span><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 500; line-height: 1.25">1,284</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">22 mono, medium</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">title</span><span style="flex: 1; font-size: 13px; font-weight: 600">Pull requests</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">13 semibold</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">body</span><span style="flex: 1; font-size: 13px">Polish the usage panel</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">13 regular</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">label</span><span style="flex: 1; font-size: 11.5px; color: var(--muted)">Updated 4 minutes ago</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">11.5 regular</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">micro</span><span style="flex: 1; font-size: 10.5px; font-weight: 500">Checks failed</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">10.5 medium</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="flex: none; width: 56px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">mono</span><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--muted)">feat/design-kit  +212 −40</span><span style="flex: none; font-size: 11.5px; color: var(--faint)">11.5 mono</span></div>
+</div>
+<p style="margin: 0; font-size: 12px; color: var(--muted)">Geist for words. JetBrains Mono only for things you compare or copy: counts, ages, branches, paths, keys.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Space, corners and heights</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; padding-top: 10px; border-top: 1px solid var(--line)"><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 2px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">hair</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">2</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 4px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">tight</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">4</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 6px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">snug</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">6</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 8px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">base</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">8</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 12px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">roomy</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">12</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 16px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">wide</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">16</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 2px; background: var(--accent)"></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">gap</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--faint)">24</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line)"><div style="display: flex; gap: 10px; align-items: center; min-width: 118px"><span aria-hidden="true" style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 4px 0 0 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">tag 4</span><span style="font-size: 11.5px; color: var(--faint)">badges, keys</span></span></div>
+<div style="display: flex; gap: 10px; align-items: center; min-width: 118px"><span aria-hidden="true" style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 6px 0 0 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">control 6</span><span style="font-size: 11.5px; color: var(--faint)">buttons</span></span></div>
+<div style="display: flex; gap: 10px; align-items: center; min-width: 118px"><span aria-hidden="true" style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 7px 0 0 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">row 7</span><span style="font-size: 11.5px; color: var(--faint)">rows</span></span></div>
+<div style="display: flex; gap: 10px; align-items: center; min-width: 118px"><span aria-hidden="true" style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 10px 0 0 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">card 10</span><span style="font-size: 11.5px; color: var(--faint)">cards</span></span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line)"><div style="display: flex; align-items: center; gap: 12px; height: 26px; padding: 0 12px; border-radius: 7px; background: var(--ground)"><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">control 26</span><span style="font-size: 11.5px; color: var(--faint)">buttons, icon buttons</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 12px; border-radius: 7px; background: var(--ground)"><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">section 28</span><span style="font-size: 11.5px; color: var(--faint)">section headings, menu items</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 12px; border-radius: 7px; background: var(--ground)"><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">row 30</span><span style="font-size: 11.5px; color: var(--faint)">one-line rows</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 7px; background: var(--ground)"><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">header 40</span><span style="font-size: 11.5px; color: var(--faint)">panel header</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px; border-radius: 7px; background: var(--ground)"><span style="flex: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">row_tall 46</span><span style="font-size: 11.5px; color: var(--faint)">two-line rows</span></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">House rules</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 32px"><div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Attention decides the order</h3><p style="margin: 0; color: var(--muted)">What needs a person comes first and gets the only card. Everything else is a row.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Shape before color</h3><p style="margin: 0; color: var(--muted)">Waiting is a filled “!”, working spins, done is a dot, idle is a ring. Color repeats what the shape says.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">One solid button per panel</h3><p style="margin: 0; color: var(--muted)">Everything else is outlined, plain, or a row you can click.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Status colors mean status</h3><p style="margin: 0; color: var(--muted)">Red, yellow and blue never decorate. Counts and headings stay ink or grey.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Change shape, don’t squash</h3><p style="margin: 0; color: var(--muted)">Under 160 a panel is a rail, under 300 rows drop to one line, over 520 cards sit side by side.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Three levels of depth</h3><p style="margin: 0; color: var(--muted)">Chrome behind, ground for the panel, card for what’s raised. Shadows only on things that float.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Headings in sentence case</h3><p style="margin: 0; color: var(--muted)">No capitals, no tracking. A quiet label and a count is enough.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Motion only for “still going”</h3><p style="margin: 0; color: var(--muted)">A spinner on working agents. It runs in Herdr’s renderer, never from a timer.</p></div>
+<div style="padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px"><h3 style="margin: 0; font-size: 13px; font-weight: 600">Always draw the empty state</h3><p style="margin: 0; color: var(--muted)">Say what would be here, or what went wrong, and give the way out.</p></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1330}}'>
+const K = window.HerdrKit;
+const look = name => { const t = K.themes[name], r = K.roles[name]; return { chrome: r.ground === t.background ? t.chrome : r.ground, ground: r.ground, card: r.card, popover: t.popover, ink: t.foreground, muted: r.muted, faint: r.faint, line: t.border, edge: t.input, hover: t.hover, selected: t.selected, accent: r.tones.accent.text }; };
+const pickable = (self) => Object.entries(K.themes).map(([name, t]) => ({ name, a: K.roles[name].ground, b: t.accent, c: t.working, d: t.blocked, on: name === self.state.theme, bg: name === self.state.theme ? 'var(--selected)' : 'transparent', pick: () => self.setState({ theme: name }) }));
+
+const ROLES = [
+['Surfaces', [['chrome', 'Behind everything: sidebars, bars', (t, r) => t.chrome], ['background', 'The panel itself', (t, r) => r.ground], ['c.card', 'Kit: the raised block', (t, r) => r.card], ['popover', 'Menus and dialogs', (t, r) => t.popover]]],
+['Text', [['foreground', 'Titles, values', (t, r) => t.foreground, 1], ['c.muted', 'Labels, secondary text', (t, r) => r.muted, 1], ['c.faint', 'Kit: dim, made readable', (t, r) => r.faint, 1], ['dim', 'Herdr’s own. Marks only, not text', (t, r) => t.dim, 1]]],
+['Agent status', [['blocked', 'Needs you', (t, r) => t.blocked, 1], ['working', 'Still going', (t, r) => t.working, 1], ['done', 'Finished, not seen yet', (t, r) => t.done, 1], ['idle', 'Nothing to do', (t, r) => t.idle, 1]]],
+['Kit tones', [['accent', 'Focus, the current item', (t, r) => t.accent, 1], ['good', 'Passed, added (ansi2)', (t, r) => t.ansi2, 1], ['bad', 'Failed, removed (ansi1)', (t, r) => t.ansi1, 1], ['special', 'Agent-made (ansi5)', (t, r) => t.ansi5, 1]]]];
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { theme: 'graphite' }; }
+renderVals() {
+const t = K.themes[this.state.theme], r = K.roles[this.state.theme];
+return { v: look(this.state.theme), themes: pickable(this), groups: ROLES.map(([title, rows]) => ({ title, rows: rows.map(([name, use, get, text]) => { const color = get(t, r); return { name, use, color, hex: color, ratio: text ? K.contrast(color, r.ground).toFixed(1) + ':1' : '' }; }) })) };
+}
+}
+</script>
+</body>
+</html>

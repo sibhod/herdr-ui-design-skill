@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every size</title>
+<script src="./support.js"></script>
+<script src="kit/herdr-kit.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.pick:hover{background:var(--hover) !important}
+.grip span{transition:background .15s}.grip:hover span,.grip:focus-visible span{background:var(--accent) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+</helmet>
+<div style="--chrome: {{v.chrome}}; --ground: {{v.ground}}; --card: {{v.card}}; --popover: {{v.popover}}; --ink: {{v.ink}}; --muted: {{v.muted}}; --faint: {{v.faint}}; --line: {{v.line}}; --edge: {{v.edge}}; --hover: {{v.hover}}; --selected: {{v.selected}}; --accent: {{v.accent}}; background: var(--chrome); color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.5; box-sizing: border-box; padding: 48px; min-height: 100vh; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px; max-width: 560px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">Every size</h1>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">One panel, four shapes. Each reads its own width, so the same mod works folded, in a sidebar, docked, or as a full pane.</p>
+</div>
+<div style="flex: 1 1 560px; max-width: 620px; display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="10">
+<button type="button" class="pick" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; text-align: left; background: {{t.bg}}">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 2px; width: 28px; height: 16px; border-radius: 5px; border: 1px solid var(--edge); box-sizing: border-box; background: {{t.a}}"><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.b}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.c}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.d}}"></span></span>
+<span>{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Agent deck</h2>
+<div style="display: flex; gap: 24px; overflow-x: auto; padding: 1px">
+<div style="flex: none; width: 60px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Rail <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">60</span></span>
+<div style="height: 560px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="agent-deck" theme="{{theme}}" style="width: 100%; height: 560px"></x-import></div></div>
+<div style="flex: none; width: 268px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Sidebar <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">268</span></span>
+<div style="height: 560px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="agent-deck" theme="{{theme}}" style="width: 100%; height: 560px"></x-import></div></div>
+<div style="flex: none; width: 368px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Panel <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">368</span></span>
+<div style="height: 560px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="agent-deck" theme="{{theme}}" style="width: 100%; height: 560px"></x-import></div></div>
+<div style="flex: none; width: 560px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Pane <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">560</span></span>
+<div style="height: 560px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="agent-deck" theme="{{theme}}" style="width: 100%; height: 560px"></x-import></div></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Repo pulse</h2>
+<div style="display: flex; gap: 24px; overflow-x: auto; padding: 1px">
+<div style="flex: none; width: 60px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Rail <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">60</span></span>
+<div style="height: 640px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="repo-pulse" theme="{{theme}}" style="width: 100%; height: 640px"></x-import></div></div>
+<div style="flex: none; width: 268px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Sidebar <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">268</span></span>
+<div style="height: 640px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="repo-pulse" theme="{{theme}}" style="width: 100%; height: 640px"></x-import></div></div>
+<div style="flex: none; width: 368px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Panel <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">368</span></span>
+<div style="height: 640px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="repo-pulse" theme="{{theme}}" style="width: 100%; height: 640px"></x-import></div></div>
+<div style="flex: none; width: 560px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; color: var(--faint); white-space: nowrap">Pane <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">560</span></span>
+<div style="height: 640px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)"><x-import component-from-global-scope="HerdrKit.Mod" mod="repo-pulse" theme="{{theme}}" style="width: 100%; height: 640px"></x-import></div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1580}}'>
+const K = window.HerdrKit;
+const look = name => { const t = K.themes[name], r = K.roles[name]; return { chrome: r.ground === t.background ? t.chrome : r.ground, ground: r.ground, card: r.card, popover: t.popover, ink: t.foreground, muted: r.muted, faint: r.faint, line: t.border, edge: t.input, hover: t.hover, selected: t.selected, accent: r.tones.accent.text }; };
+const pickable = (self) => Object.entries(K.themes).map(([name, t]) => ({ name, a: K.roles[name].ground, b: t.accent, c: t.working, d: t.blocked, on: name === self.state.theme, bg: name === self.state.theme ? 'var(--selected)' : 'transparent', pick: () => self.setState({ theme: name }) }));
+
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { theme: 'paper' }; }
+renderVals() { return { v: look(this.state.theme), theme: this.state.theme, themes: pickable(this) }; }
+}
+</script>
+</body>
+</html>

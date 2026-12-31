@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components</title>
+<script src="./support.js"></script>
+<script src="kit/herdr-kit.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.pick:hover{background:var(--hover) !important}
+.grip span{transition:background .15s}.grip:hover span,.grip:focus-visible span{background:var(--accent) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+</helmet>
+<div style="--chrome: {{v.chrome}}; --ground: {{v.ground}}; --card: {{v.card}}; --popover: {{v.popover}}; --ink: {{v.ink}}; --muted: {{v.muted}}; --faint: {{v.faint}}; --line: {{v.line}}; --edge: {{v.edge}}; --hover: {{v.hover}}; --selected: {{v.selected}}; --accent: {{v.accent}}; background: var(--chrome); color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.5; box-sizing: border-box; padding: 48px; min-height: 100vh; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: space-between">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px; max-width: 560px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">Components</h1>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">These are the real components, running. The names underneath are what you or Claude Code calls in a mod.</p>
+</div>
+<div style="flex: 1 1 560px; max-width: 620px; display: flex; flex-wrap: wrap; gap: 2px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="10">
+<button type="button" class="pick" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; text-align: left; background: {{t.bg}}">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 2px; width: 28px; height: 16px; border-radius: 5px; border: 1px solid var(--edge); box-sizing: border-box; background: {{t.a}}"><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.b}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.c}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.d}}"></span></span>
+<span>{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Status and tags</h2>
+<div style="height: 228px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="kit-gallery" only="status" theme="{{theme}}" style="width: 100%; height: 228px"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere"><span>ui.status('working', { label })</span><span>ui.badge('Passed', { tone: 'good' })</span><span>ui.kbd('⌘')</span><span>ui.tile('H', { tone: 'accent' })</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Rows</h2>
+<div style="height: 344px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="kit-gallery" only="rows" theme="{{theme}}" style="width: 100%; height: 344px"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere"><span>ui.header({ title, count, actions })</span><span>ui.section(id, 'Spaces', { count })</span><span>ui.row(id, { lead, title, detail,</span><span>  meta, trail, on_click })</span><span>ui.rail(id, items)</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Controls</h2>
+<div style="height: 444px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="kit-gallery" only="controls" theme="{{theme}}" style="width: 100%; height: 444px"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere"><span>ui.button(id, 'Commit', fn, { kind })</span><span>ui.icon_button(id, 'search', label, fn)</span><span>ui.segmented(id, options, value, fn)</span><span>ui.field(id, state, { icon })</span><span>ui.toggle(id, on, fn, label)</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Figures</h2>
+<div style="height: 474px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="kit-gallery" only="figures" theme="{{theme}}" style="width: 100%; height: 474px"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere"><span>ui.card([ … ], { tone })</span><span>ui.stat('Commits', 54, { note })</span><span>ui.columns(id, points)</span><span>ui.meter(0.68, { tone })</span><span>ui.split_bar(parts, { legend })</span><span>ui.pair('Model', 'opus')</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Messages</h2>
+<div style="height: 604px; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="kit-gallery" only="messages" theme="{{theme}}" style="width: 100%; height: 604px"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere"><span>ui.notice('working', text, action)</span><span>ui.menu([ items ])</span><span>ui.skeleton(3)</span><span>ui.empty(icon, title, body, action)</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1090}}'>
+const K = window.HerdrKit;
+const look = name => { const t = K.themes[name], r = K.roles[name]; return { chrome: r.ground === t.background ? t.chrome : r.ground, ground: r.ground, card: r.card, popover: t.popover, ink: t.foreground, muted: r.muted, faint: r.faint, line: t.border, edge: t.input, hover: t.hover, selected: t.selected, accent: r.tones.accent.text }; };
+const pickable = (self) => Object.entries(K.themes).map(([name, t]) => ({ name, a: K.roles[name].ground, b: t.accent, c: t.working, d: t.blocked, on: name === self.state.theme, bg: name === self.state.theme ? 'var(--selected)' : 'transparent', pick: () => self.setState({ theme: name }) }));
+
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { theme: 'graphite' }; }
+renderVals() { return { v: look(this.state.theme), theme: this.state.theme, themes: pickable(this) }; }
+}
+</script>
+</body>
+</html>

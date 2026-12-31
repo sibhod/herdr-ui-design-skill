@@ -1,0 +1,58 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T02:30:00Z"
+ },
+ "title": "Herdr design kit",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "Playground",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Components.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1090,
+   "title": "Components",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Foundations.dc.html": {
+   "x": 0,
+   "y": 1220,
+   "w": 1440,
+   "h": 1330,
+   "title": "Foundations",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sizes.dc.html": {
+   "x": 1520,
+   "y": 1220,
+   "w": 1440,
+   "h": 1580,
+   "title": "Every size",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Components.dc.html",
+  "Foundations.dc.html",
+  "Sizes.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

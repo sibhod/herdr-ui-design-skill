@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playground</title>
+<script src="./support.js"></script>
+<script src="kit/herdr-kit.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.pick:hover{background:var(--hover) !important}
+.grip span{transition:background .15s}.grip:hover span,.grip:focus-visible span{background:var(--accent) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+</helmet>
+<div style="--chrome: {{v.chrome}}; --ground: {{v.ground}}; --card: {{v.card}}; --popover: {{v.popover}}; --ink: {{v.ink}}; --muted: {{v.muted}}; --faint: {{v.faint}}; --line: {{v.line}}; --edge: {{v.edge}}; --hover: {{v.hover}}; --selected: {{v.selected}}; --accent: {{v.accent}}; background: var(--chrome); color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.5; box-sizing: border-box; min-height: 100vh; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 208px; max-width: 232px; box-sizing: border-box; padding: 16px 10px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 0 8px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 13px; font-weight: 600">Herdr design kit</h1>
+<p style="margin: 0; font-size: 11.5px; color: var(--faint)">Playground</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px">
+<h2 style="margin: 0 8px 4px; font-size: 11.5px; font-weight: 500; color: var(--faint)">Panel</h2>
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="4">
+<button type="button" class="pick" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="height: 30px; padding: 0 8px; border-radius: 7px; text-align: left; background: {{p.bg}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px">
+<h2 style="margin: 0 8px 4px; font-size: 11.5px; font-weight: 500; color: var(--faint)">Theme</h2>
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="10">
+<button type="button" class="pick" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; text-align: left; background: {{t.bg}}">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; gap: 2px; width: 28px; height: 16px; border-radius: 5px; border: 1px solid var(--edge); box-sizing: border-box; background: {{t.a}}"><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.b}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.c}}"></span><span style="width: 4px; height: 4px; border-radius: 4px; background: {{t.d}}"></span></span>
+<span>{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="flex: 1; position: relative; padding: 28px 32px 40px; overflow-x: auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<span aria-hidden="true" style="position: absolute; top: 60px; bottom: 0; left: 192px; border-left: 1px dashed var(--edge)"></span>
+<span aria-hidden="true" style="position: absolute; top: 60px; bottom: 0; left: 332px; border-left: 1px dashed var(--edge)"></span>
+<span aria-hidden="true" style="position: absolute; top: 60px; bottom: 0; left: 552px; border-left: 1px dashed var(--edge)"></span>
+<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 2px; width: 760px">
+<sc-for list="{{tiers}}" as="s" hint-placeholder-count="4">
+<button type="button" class="pick" onClick="{{s.pick}}" aria-pressed="{{s.on}}" aria-label="{{s.say}}" style="flex: none; box-sizing: border-box; width: {{s.w}}; height: 26px; padding: 0 8px; border-radius: 5px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; background: {{s.bg}}; color: {{s.color}}"><span>{{s.label}}</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px">{{s.range}}</span></button>
+</sc-for>
+</div>
+<div style="position: relative; height: 18px"><span style="position: absolute; left: 0; top: 7px; height: 2px; border-radius: 2px; background: var(--accent); width: {{wpx}}"></span><output style="position: absolute; top: 0; left: {{labelx}}; white-space: nowrap; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 16px; color: var(--muted)">{{size}}</output></div>
+</div>
+<div style="position: relative; flex: none; width: {{wpx}}; height: {{hpx}}">
+<div style="width: 100%; height: 100%; border-radius: 11px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line)">
+<x-import component-from-global-scope="HerdrKit.Mod" mod="{{mod}}" theme="{{theme}}" style="width: 100%; height: 100%"></x-import>
+</div>
+<button type="button" class="grip" aria-label="Resize width: drag, or use the arrow keys" onPointerDown="{{dragW}}" onKeyDown="{{keys}}" style="position: absolute; top: 0; bottom: 0; right: -18px; width: 16px; padding: 0; background: transparent; cursor: ew-resize; touch-action: none; display: flex; align-items: center; justify-content: center"><span style="width: 4px; height: 44px; border-radius: 4px; background: var(--edge)"></span></button>
+<button type="button" class="grip" aria-label="Resize height: drag, or use the arrow keys" onPointerDown="{{dragH}}" onKeyDown="{{keys}}" style="position: absolute; left: 0; right: 0; bottom: -18px; width: 100%; height: 16px; padding: 0; background: transparent; cursor: ns-resize; touch-action: none; display: flex; align-items: center; justify-content: center"><span style="width: 44px; height: 4px; border-radius: 4px; background: var(--edge)"></span></button>
+<button type="button" class="grip" aria-label="Resize both: drag, or use the arrow keys" onPointerDown="{{dragBoth}}" onKeyDown="{{keys}}" style="position: absolute; right: -20px; bottom: -20px; width: 20px; height: 20px; padding: 0; background: transparent; cursor: nwse-resize; touch-action: none; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 8px; background: var(--edge)"></span></button>
+</div>
+</div>
+<div role="status" style="border-top: 1px solid var(--line); padding: 8px 32px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{log}}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+const K = window.HerdrKit;
+const look = name => { const t = K.themes[name], r = K.roles[name]; return { chrome: r.ground === t.background ? t.chrome : r.ground, ground: r.ground, card: r.card, popover: t.popover, ink: t.foreground, muted: r.muted, faint: r.faint, line: t.border, edge: t.input, hover: t.hover, selected: t.selected, accent: r.tones.accent.text }; };
+const pickable = (self) => Object.entries(K.themes).map(([name, t]) => ({ name, a: K.roles[name].ground, b: t.accent, c: t.working, d: t.blocked, on: name === self.state.theme, bg: name === self.state.theme ? 'var(--selected)' : 'transparent', pick: () => self.setState({ theme: name }) }));
+
+const PANELS = K.mods.map(m => [m.id, m.label, m.w]);
+const TIERS = [['rail', 'Rail', 0, 160, 60, 'to 159'], ['narrow', 'Narrow', 160, 300, 268, '160–299'], ['regular', 'Regular', 300, 520, 368, '300–519'], ['wide', 'Wide', 520, 760, 640, 'from 520']];
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { theme: 'graphite', mod: PANELS[0][0], w: PANELS[0][2], h: 720, log: 'Click something in the panel: the Herdr command it runs shows here.' }; }
+componentDidMount() { this.off = K.onLog((name, args) => this.setState({ log: name + ' ' + (args ? JSON.stringify(args) : '') })); }
+componentWillUnmount() { this.off?.(); }
+size(w, h) { this.setState({ w: Math.round(Math.max(48, Math.min(1080, w))), h: Math.round(Math.max(160, Math.min(1200, h))) }); }
+drag(e, dx, dy) {
+e.preventDefault();
+const grip = e.currentTarget, box = grip.getBoundingClientRect(), zoom = box.width / grip.offsetWidth || 1;
+const x = e.clientX, y = e.clientY, { w, h } = this.state;
+grip.setPointerCapture(e.pointerId);
+const move = m => this.size(w + dx * (m.clientX - x) / zoom, h + dy * (m.clientY - y) / zoom);
+const end = () => { grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', end); grip.removeEventListener('pointercancel', end); };
+grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+renderVals() {
+const s = this.state, tier = K.tierOf(s.w);
+return {
+v: look(s.theme), theme: s.theme, mod: s.mod, log: s.log, wpx: s.w + 'px', hpx: s.h + 'px', labelx: (s.w + 10) + 'px', size: s.w + ' × ' + s.h,
+themes: pickable(this),
+panels: PANELS.map(([id, label, w]) => ({ label, on: id === s.mod, bg: id === s.mod ? 'var(--selected)' : 'transparent', pick: () => this.setState({ mod: id, w }) })),
+tiers: TIERS.map(([id, label, from, to, w, range]) => ({ label, range, w: (to - from - 2) + 'px', say: label + ' layout, set width to ' + w, on: id === tier, bg: id === tier ? 'var(--selected)' : 'transparent', color: id === tier ? 'var(--ink)' : 'var(--faint)', pick: () => this.size(w, s.h) })),
+dragW: e => this.drag(e, 1, 0), dragH: e => this.drag(e, 0, 1), dragBoth: e => this.drag(e, 1, 1),
+keys: e => { const n = e.shiftKey ? 40 : 8, k = { ArrowRight: [n, 0], ArrowLeft: [-n, 0], ArrowDown: [0, n], ArrowUp: [0, -n] }[e.key]; if (k) { e.preventDefault(); this.size(s.w + k[0], s.h + k[1]); } }
+};
+}
+}
+</script>
+</body>
+</html>
