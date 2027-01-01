@@ -60,12 +60,13 @@ export default {
 };
 ```
 
-Keys match the start of the command line. Commands with no match fail the way a missing program would, and the bar at the bottom says which one it was. Herdr ignores this file.
+Keys match the start of the command line. Commands with no match fail the way a missing program would, and the bar at the bottom says which one it was. Links a mod opens show up there too. Herdr ignores this file.
 
 ## What the preview can't tell you
 
 - It draws with a browser, not GPUI. Text can differ by a pixel, and shadows are close rather than equal.
 - `Editor` shows plain text, long lists stop at 600 rows, and overlays and terminals aren't drawn. Real API it doesn't draw warns in the console; an unknown method throws, as in Herdr.
+- `TextView.markdown` shows tables as source, images as their alt text and HTML tags as text. `TextView.html` shows only its text.
 - Finish in the app: `herdr-app check <mod>`, then `herdr-app shot`.
 
 After a Herdr update, refresh the list of known API names with `node tools/api-names.mjs ~/.config/herdr-app`.

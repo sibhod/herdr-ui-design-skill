@@ -3,7 +3,8 @@
 // the same rules (numbers are px, a string is an element, line height 1.618).
 // A method that isn't in the real API isn't here either: a typo throws.
 
-import { METHODS } from "./api.js";
+import { METHODS, TEXT_VIEW_METHODS } from "./api.js";
+import { markdown } from "./markdown.js";
 export * from "./api.js"; // names not drawn here; the ones below win
 
 const SCALE = [["0", 0], ["0p5", 2], ["1", 4], ["1p5", 6], ["2", 8], ["2p5", 10], ["3", 12], ["3p5", 14], ["4", 16], ["5", 20], ["6", 24], ["7", 28], ["8", 32], ["9", 36], ["10", 40], ["11", 44], ["12", 48], ["16", 64], ["20", 80], ["24", 96], ["32", 128], ["40", 160], ["48", 192], ["56", 224], ["64", 256], ["72", 288], ["80", 320], ["96", 384], ["112", 448], ["128", 512], ["px", 1], ["full", "100%"], ["1_2", "50%"], ["1_3", "33.333%"], ["2_3", "66.667%"], ["1_4", "25%"], ["2_4", "50%"], ["3_4", "75%"], ["1_5", "20%"], ["2_5", "40%"], ["3_5", "60%"], ["4_5", "80%"], ["1_6", "16.667%"], ["5_6", "83.333%"], ["1_12", "8.333%"]];
@@ -122,7 +123,9 @@ for (const [name, corners] of Object.entries(CORNERS)) {
 
 // Real methods the preview doesn't draw: say so once and carry on.
 const told = new Set();
-for (const name of METHODS) if (!(name in P)) P[name] = function () { if (!told.has(name)) { told.add(name); console.warn(`.${name}() isn't drawn in the preview; check it in Herdr.`); } return this; };
+const warn = name => { if (!told.has(name)) { told.add(name); console.warn(`${name}() isn't drawn in the preview; check it in Herdr.`); } };
+const fallbacks = (proto, names) => { for (const name of names) if (!(name in proto)) proto[name] = function () { warn(`.${name}`); return this; }; };
+fallbacks(P, METHODS);
 
 export const div = () => new Element();
 export const h_flex = () => new Element().h_flex();
@@ -186,7 +189,24 @@ export class TextareaState extends InputState {}
 export class EditorState extends InputState { set_soft_wrap() {} set_tab_size() {} set_syntax() {} }
 export const Input = { new: state => { const e = new Element("input"); e.editing = state; return e.set({ width: "100%", height: "100%", minWidth: "0px" }); } };
 export const Textarea = { new: state => { const e = new Element("textarea"); e.editing = state; return e.set({ width: "100%", height: "100%" }); } };
-export const TextView = { markdown: (id, text) => div().id(id).set({ whiteSpace: "pre-wrap" }).child(text) };
+
+// TextView has methods of its own. They live here so that calling one on a div throws, as in Herdr.
+class TextViewElement extends Element {
+  on_link_click(fn) { this.follow = fn; return this; }
+  selectable(v = true) { return this.set({ userSelect: v ? "text" : "none" }); }
+  scrollable(v = true) { return v ? this.h_full().overflow_y_scrollbar() : this; }
+}
+fallbacks(TextViewElement.prototype, TEXT_VIEW_METHODS);
+const openable = url => { try { return /^https?:$/.test(new URL(url).protocol); } catch { return false; } };
+const textView = id => new TextViewElement().id(id).selectable();
+export const TextView = {
+  markdown(id, text) {
+    const view = textView(id);
+    return view.children(markdown(text, div, (url, cx) => view.follow ? view.follow(url, cx) : openable(url) && cx.open_url(url)));
+  },
+  // The parsed document is inert: nothing in it loads or runs, and only its text is kept.
+  html(id, html) { warn("TextView.html"); return textView(id).set({ whiteSpace: "pre-wrap" }).child(new DOMParser().parseFromString(html, "text/html").body.textContent); },
+};
 
 export class View { init() {} render() { return div(); } }
 
@@ -333,7 +353,7 @@ export function mount(root, ViewClass, host, props) {
     if (!tree) return;
     const t = host.theme;
     // GPUI uses the nearest weight a font really has and never fakes a bold, so the browser mustn't either.
-    root.style.setProperty("--gk-thumb", t.input);
+    for (const [name, color] of Object.entries({ thumb: t.input, link: t.accent, "on-link": t.accent_foreground, muted: t.muted, border: t.border, code: t.hover })) root.style.setProperty(`--gk-${name}`, color);
     Object.assign(root.style, { color: t.foreground, fontFamily: '"Herdr Geist", "Geist", ui-sans-serif, system-ui, sans-serif', fontSize: "13px", lineHeight: "1.618", scrollbarColor: `${t.input} transparent`, display: "flex", flexDirection: "column", overflow: "hidden", fontVariantNumeric: "normal", WebkitFontSmoothing: "antialiased", fontSynthesis: "none", userSelect: "none", textAlign: "left" });
     guard(() => patch(root, [tree]));
   }

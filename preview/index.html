@@ -72,7 +72,7 @@ async function show(box, mod, theme) {
     preview.setFixtures(fixtures, mod.preview ? (await import(`${at}/preview.js`)).default : {});
     const { default: Mod } = await import(`${at}/main.js`);
     let given = {}; try { given = JSON.parse(url.get("props") ?? "{}"); } catch {}
-    const host = { theme: themes[theme], props: given, assets, enter: fn => preview.enter(host, fn), on_error: fail };
+    const host = { theme: themes[theme], props: given, assets, enter: fn => preview.enter(host, fn), log: preview.log, on_error: fail };
     const m = mount(box, Mod, host, host.props);
     live.push({ host, m, theme });
   } catch (e) { fail(e); }

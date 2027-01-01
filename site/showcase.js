@@ -22,7 +22,7 @@ if (themes[asked]) theme = asked;
 const svgs = new Map(), live = new Set();
 const assets = (path, url) => url ? `assets/${path}` : (svgs.has(path) || svgs.set(path, fetch(`assets/${path}`).then(r => r.ok ? r.text() : "")), svgs.get(path));
 function show(box, Mod, props = {}, on_error) {
-  const host = { theme: themes[theme], props, assets, enter: fn => preview.enter(host, fn), on_error };
+  const host = { theme: themes[theme], props, assets, enter: fn => preview.enter(host, fn), log: preview.log, on_error };
   const one = { host, m: mount(box, Mod, host, props) };
   live.add(one);
   return () => { one.m.unmount(); live.delete(one); };
